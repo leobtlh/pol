@@ -1,0 +1,90 @@
+<p align="center">
+  <img src="docs/images/hero.jpg" alt="Pol, l'assistant qu'on appelle : cinq variantes de l'avatar, un singe polaire au visage en cœur" width="100%">
+</p>
+
+<p align="center">
+  <b>Un assistant personnel qu'on appelle, comme on appelle un ami.</b><br>
+  Tu lui parles, il lit tes mails, gère ton agenda, réserve, compare, et s'en souvient la semaine suivante.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-5CCB8F"></a>
+  <img alt="Statut : conception" src="https://img.shields.io/badge/statut-conception-F4AFB4">
+  <img alt="La voix d'abord" src="https://img.shields.io/badge/voix-d'abord-15171C">
+</p>
+
+---
+
+## Pourquoi Pol
+
+Les assistants IA sont puissants mais demandent d'écrire, de configurer, de brancher des outils.
+Pol part de l'inverse : **on appuie sur « Parler à Pol » et on parle.**
+
+- 📞 **Un vrai appel, dans l'app.** Pas de chat à taper, pas de numéro de téléphone : la voix passe directement par l'app.
+- 🔁 **« Fais-en une tâche chaque lundi. »** Une phrase suffit pour transformer une demande en tâche récurrente.
+- 🔌 **Il se connecte quand il en a besoin.** Gmail, Agenda, WhatsApp… Pol propose la connexion au moment où une demande la nécessite, avec le droit minimal.
+- ✋ **Rien ne part sans ton accord.** Paiements, envois et réservations attendent ta validation.
+- 🏠 **Chez toi ou chez nous.** Sur ton propre appareil gratuitement, ou sur notre cloud au prix coûtant + 30 %.
+- 🔓 **Open source, MIT.** Le modèle d'IA par défaut est inclus ; tu peux brancher celui que tu veux.
+
+## L'app
+
+<p align="center">
+  <img src="docs/images/ecrans-sombre.jpg" alt="Écrans de l'app en thème sombre : accueil, appel en cours, tâches, réglages" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/images/ecrans-clair.jpg" alt="Les mêmes écrans en thème clair, accent vert" width="100%">
+</p>
+
+<p align="center"><sub>Accueil · Appel en cours · Tâches · Réglages, en thème sombre (accent rose) et clair (accent vert).</sub></p>
+
+## L'avatar
+
+Pol est un singe polaire au visage en cœur. Il existe en cinq pelages, au choix dans les Réglages.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/avatar/app/avatar-1-meches-longues-tete.png" width="120" alt=""><br><sub>Mèches longues</sub></td>
+    <td align="center"><img src="assets/avatar/app/avatar-2-meches-coeur-tete.png" width="120" alt=""><br><sub>Mèches</sub></td>
+    <td align="center"><img src="assets/avatar/app/avatar-3-bouclettes-tete.png" width="120" alt=""><br><sub>Bouclettes</sub></td>
+    <td align="center"><img src="assets/avatar/app/avatar-4-duvet-a-tete.png" width="120" alt=""><br><sub>Duvet</sub></td>
+    <td align="center"><img src="assets/avatar/app/avatar-5-duvet-b-tete.png" width="120" alt=""><br><sub>Duvet clair</sub></td>
+  </tr>
+</table>
+
+Tous les fichiers sont dans [`assets/avatar/`](assets/avatar) :
+
+| Dossier | Contenu |
+| --- | --- |
+| `sources/` | rendus 3D d'origine |
+| `detoure/` | fond retiré, pleine résolution |
+| `app/` | tailles de l'app : `-corps` (900 px de haut) et `-tete` (520 × 520) |
+
+## Sous le capot
+
+| Brique | Choix |
+| --- | --- |
+| Agent | [Hermes Agent](https://github.com/NousResearch/hermes-agent) (MIT) |
+| Voix | WebRTC dans l'app, transcription en streaming AssemblyAI |
+| Accès à distance | Tailscale (`tsnet`), enrôlement automatique |
+| Navigateur | Obscura (headless, CDP), Chromium isolé en repli |
+| Modèles | API gérée, modèle par défaut + marketplace |
+
+Le détail des choix et les questions encore ouvertes sont dans [`docs/decisions.md`](docs/decisions.md).
+
+## État
+
+Pol est en **conception** : vision, maquettes et avatar sont prêts, le code n'est pas encore commencé.
+
+## Refaire le détourage de l'avatar
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r tools/requirements.txt
+python tools/detourage.py assets/avatar/sources assets/avatar/detoure
+```
+
+## Licence
+
+[MIT](LICENSE)

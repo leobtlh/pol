@@ -1,0 +1,5 @@
+{:entries [
+  {:name "cut", :namespace "tools.detourage", :complexity 2, :coverage 0.0, :crap 6.0}
+  {:name "images", :namespace "tools.detourage", :complexity 2, :coverage 0.0, :crap 6.0}
+  {:name "main", :namespace "tools.detourage", :complexity 2, :coverage 0.0, :crap 6.0}
+]}
