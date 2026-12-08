@@ -37,7 +37,7 @@ Pol part de l'inverse : **on appuie sur « Parler à Pol » et on parle.**
   <img src="docs/images/ecrans-clair.jpg" alt="Les mêmes écrans en thème clair, accent vert" width="100%">
 </p>
 
-<p align="center"><sub>Accueil · Appel en cours · Tâches · Réglages, en thème sombre (accent rose) et clair (accent vert).</sub></p>
+<p align="center"><sub>Accueil · Appel en cours · Tâches · Réglages, en thème sombre (rose) et clair (vert), selon Material Design 3.</sub></p>
 
 ## L'avatar
 
