@@ -20,12 +20,12 @@
 Les assistants IA sont puissants mais demandent d'écrire, de configurer, de brancher des outils.
 Pol part de l'inverse : **on appuie sur « Parler à Pol » et on parle.**
 
-- 📞 **Un vrai appel, dans l'app.** Pas de chat à taper, pas de numéro de téléphone : la voix passe directement par l'app.
-- 🔁 **« Fais-en une tâche chaque lundi. »** Une phrase suffit pour transformer une demande en tâche récurrente.
-- 🔌 **Il se connecte quand il en a besoin.** Gmail, Agenda, WhatsApp… Pol propose la connexion au moment où une demande la nécessite, avec le droit minimal.
-- ✋ **Rien ne part sans ton accord.** Paiements, envois et réservations attendent ta validation.
-- 🏠 **Chez toi ou chez nous.** Sur ton propre appareil gratuitement, ou sur notre cloud au prix coûtant + 30 %.
-- 🔓 **Open source, MIT.** Le modèle d'IA par défaut est inclus ; tu peux brancher celui que tu veux.
+- **Un vrai appel, dans l'app.** Pas de chat à taper, pas de numéro de téléphone : la voix passe directement par l'app.
+- **« Fais-en une tâche chaque lundi. »** Une phrase suffit pour transformer une demande en tâche récurrente.
+- **Il se connecte quand il en a besoin.** Gmail, Agenda, WhatsApp… Pol propose la connexion au moment où une demande la nécessite, avec le droit minimal.
+- **Rien ne part sans ton accord.** Paiements, envois et réservations attendent ta validation.
+- **Chez toi ou chez nous.** Sur ton propre appareil gratuitement, ou sur notre cloud au prix coûtant + 30 %.
+- **Open source, MIT.** Le modèle d'IA par défaut est inclus ; tu peux brancher celui que tu veux.
 
 ## L'app
 
