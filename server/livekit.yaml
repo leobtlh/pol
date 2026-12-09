@@ -1,0 +1,16 @@
+# LiveKit local pour le dev : signalisation sur 127.0.0.1 (publiée en HTTPS par
+# `tailscale serve` sous /livekit), audio WebRTC annoncé sur l'IP Tailscale.
+port: 7880
+bind_addresses: ["127.0.0.1"]
+rtc:
+  tcp_port: 0  # pas de repli TCP : UDP via Tailscale suffit
+  udp_port: 7882
+  use_external_ip: false
+  node_ip: ${TAILSCALE_IP}
+  # Audio seulement via Tailscale : rien d'exposé sur le Wi-Fi ni sur Internet.
+  interfaces:
+    includes: [tailscale0]
+keys:
+  ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}  # remplis par envsubst depuis server/.env
+logging:
+  level: info
