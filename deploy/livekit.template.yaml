@@ -1,0 +1,15 @@
+# LiveKit de Pol : signalisation sur 127.0.0.1 (publiée par `tailscale serve` sous /livekit),
+# audio WebRTC annoncé sur l'IP Tailscale du serveur. Rien d'exposé sur l'IP publique.
+port: 7880
+bind_addresses: ["127.0.0.1"]
+rtc:
+  tcp_port: 0
+  udp_port: 7882
+  use_external_ip: false
+  node_ip: ${TAILSCALE_IP}
+  interfaces:
+    includes: [tailscale0]
+keys:
+  ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+logging:
+  level: info

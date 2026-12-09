@@ -1,0 +1,60 @@
+# Pol sur un VPS, joignable seulement par Tailscale. Tout écoute sur 127.0.0.1 ou sur l'IP
+# Tailscale ; `tailscale serve` publie l'API (et LiveKit sous /livekit) en HTTPS.
+name: pol
+
+x-server: &server
+  image: pol-server:latest
+  network_mode: host
+  env_file: .env
+  # L'état des connexions (Gmail…) passe par la commande `hermes` du profil : même volume que Hermes.
+  environment:
+    POL_DB: /data/pol.db
+    HERMES_BIN: /root/.hermes/installs/8a4017c4cabfe15f/environments/1bb8e212dfe443edaa3bdeeb8921b6b1/venv/bin/hermes
+  volumes:
+    - pol-data:/data
+    - pol-hermes:/root/.hermes
+  restart: unless-stopped
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: pol-livekit
+    network_mode: host
+    command: --config /livekit.yaml
+    volumes:
+      - ./livekit.yaml:/livekit.yaml:ro
+    restart: unless-stopped
+
+  api:
+    <<: *server
+    build:
+      context: src
+      dockerfile: deploy/Dockerfile
+    container_name: pol-api
+    command: uvicorn --factory pol.api:build --host 127.0.0.1 --port ${POL_PORT:-8010}
+
+  voice:
+    <<: *server
+    container_name: pol-voice
+    command: python -m pol.voice start
+    depends_on: [api, livekit]
+
+  # Le cerveau : Hermes, profil « pol », dans son propre volume (initialisé depuis l'image).
+  hermes:
+    image: ${HERMES_IMAGE:-locia-hermes:v1}
+    container_name: pol-hermes
+    network_mode: host
+    # Hermes lance des sous-processus : un init les ramasse (pas de zombies).
+    init: true
+    volumes:
+      - pol-hermes:/root/.hermes
+      - ./src/server:/opt/pol/server:ro
+    command:
+      - bash
+      - -c
+      - export PATH=$$(ls -d /root/.hermes/installs/*/environments/*/venv/bin | head -1):$$(ls -d /root/.hermes/tools/node-*/bin | head -1):/root/.hermes/hermes-agent:$$PATH && exec hermes -p pol gateway run
+    restart: unless-stopped
+
+volumes:
+  pol-data:
+  pol-hermes:
