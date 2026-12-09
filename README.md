@@ -75,7 +75,34 @@ Le détail des choix et les questions encore ouvertes sont dans [`docs/decisions
 
 ## État
 
-Pol est en **conception** : vision, maquettes et avatar sont prêts, le code n'est pas encore commencé.
+**v1 en cours.** Le serveur et l'app tournent : on parle à Pol (à la voix sur mobile, macOS et web ; au clavier sur Linux et Windows), il confie le code à Claude Code sur ta machine, répond à sa place selon le réglage d'autonomie et te transmet ce qui demande ton accord.
+
+## Lancer la v1
+
+Prérequis : Python 3.11+ avec [uv](https://docs.astral.sh/uv/), Flutter, Docker, [Hermes Agent](https://hermes-agent.nousresearch.com/) avec un fournisseur de modèle, et [Claude Code](https://claude.com/claude-code) installé et connecté (`/login`) sur la machine du serveur : les tâches confiées à Claude passent par cette connexion.
+
+```bash
+# 1. Le cerveau : un profil Hermes « pol », isolé du tien (une seule fois)
+hermes profile create pol --clone
+: > ~/.hermes/profiles/pol/memories/MEMORY.md; : > ~/.hermes/profiles/pol/memories/USER.md
+hermes -p pol config set terminal.backend docker      # son petit ordinateur
+hermes -p pol config set gateway.standalone true
+printf 'API_SERVER_ENABLED=true\nAPI_SERVER_PORT=8643\nAPI_SERVER_KEY=%s\n' "$(openssl rand -hex 24)" >> ~/.hermes/profiles/pol/.env
+# server/.env : HERMES_URL=http://127.0.0.1:8643 et HERMES_API_KEY=<la même clé>
+hermes -p pol mcp add pol --command "$(command -v uv)" --env POL_API=http://127.0.0.1:8000 \
+  --args --directory "$PWD/server" run --quiet python -m pol.mcp_server
+# Personnalité : ~/.hermes/profiles/pol/SOUL.md
+
+# 2. Hermes de Pol et serveur (dossiers ouverts à Pol : POL_ROOTS, Documents et Bureau par défaut)
+hermes -p pol gateway run &
+cd server && uv sync && uv run uvicorn --factory pol.api:build --port 8000 --env-file .env
+
+# App (autre terminal)
+cd app
+flutter run -d chrome     # ou macos, android, ios… ; --dart-define=POL_SERVER=http://mon-mac:8000
+```
+
+Tests : `cd server && uv run pytest` et `cd app && flutter test`.
 
 ## Refaire le détourage de l'avatar
 
